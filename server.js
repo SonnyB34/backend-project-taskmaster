@@ -2,6 +2,7 @@ import 'dotenv/config.js';
 import express from 'express';
 import connectDB from './config/connection.js';
 import userRoutes from './routes/api/userRoutes.js';
+import projectRoutes from './routes/api/projectRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -13,6 +14,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/users', userRoutes);
+app.use('api/projects', projectRoutes);
 
 await connectDB();
 app.listen(PORT, () => {
