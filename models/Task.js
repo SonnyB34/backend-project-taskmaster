@@ -14,3 +14,5 @@ const taskSchema = new mongoose.Schema({
     required: true,
   },
 });
+
+export default mongoose.model('Task', taskSchema);
