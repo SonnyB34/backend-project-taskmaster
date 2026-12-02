@@ -3,6 +3,7 @@ import express from 'express';
 import connectDB from './config/connection.js';
 import userRoutes from './routes/api/userRoutes.js';
 import projectRoutes from './routes/api/projectRoutes.js';
+import taskRoutes from './routes/api/taskRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -15,6 +16,7 @@ app.get('/', (req, res) => {
 
 app.use('/api/users', userRoutes);
 app.use('api/projects', projectRoutes);
+app.use('/api', taskRoutes);
 
 await connectDB();
 app.listen(PORT, () => {
